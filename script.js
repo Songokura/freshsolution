@@ -88,40 +88,69 @@
       if (on && picsOn && el.tagName === 'IMG' && !el.getAttribute('src')) el.src = el.getAttribute('data-src');
       el.classList.toggle('is-on', on);
     });
+    /* следующий кадр грузим заранее, чтобы рамка не мигала пустой */
+    var nx = $('img[data-k="' + ORDER[(ORDER.indexOf(k) + 1) % ORDER.length] + '"]', shot);
+    if (picsOn && nx && !nx.getAttribute('src')) nx.src = nx.getAttribute('data-src');
   }
 
-  /* пылинки, которые уходят в насадку */
+  /* пыль: у каждого предмета дыра в вуали растёт от насадки, частицы с её края летят в насадку */
+  var glow = $('#nozGlow');
   var seed = 11;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var DUST = ['#B9C0CF', '#A3ABBD', '#CFC9BA', '#8F98AC'];
+  var NB = 16;
   ORDER.forEach(function (k) {
-    var b = K[k].box; K[k].bits = [];
-    for (var i = 0; i < 6; i++) {
+    var s = K[k], b = s.box, t = s.tip;
+    var d = 0;
+    [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]].forEach(function (c) { d = Math.max(d, Math.hypot(c[0] - t[0], c[1] - t[1])); });
+    s.d = d;
+    s.R = d / 0.62 / 10 + 2;           /* радиус маски в %, чтобы прозрачная часть накрыла весь предмет */
+    veil[k].style.setProperty('--cx', (t[0] / 10) + '%');
+    veil[k].style.setProperty('--cy', (t[1] / 7.6) + '%');
+    s.bits = [];
+    for (var i = 0; i < NB; i++) {
+      var f = (i + 0.35 + rnd() * 0.3) / NB, px, py, n = 0;
+      do {
+        var ang = rnd() * Math.PI * 2, rr = (0.25 + f * 0.75) * d;
+        px = t[0] + Math.cos(ang) * rr; py = t[1] + Math.sin(ang) * rr; n++;
+      } while (n < 16 && (px < b[0] || px > b[2] || py < b[1] || py > b[3]));
+      px = Math.min(b[2], Math.max(b[0], px)); py = Math.min(b[3], Math.max(b[1], py));
       var el = document.createElement('i');
-      var px = b[0] + rnd() * (b[2] - b[0]), py = b[1] + rnd() * (b[3] - b[1]);
+      var sz = 0.45 + rnd() * 0.75;
       el.style.left = (px / 10) + '%'; el.style.top = (py / 7.6) + '%';
+      el.style.width = sz + '%'; el.style.background = DUST[i % DUST.length];
       bitsBox.appendChild(el);
-      K[k].bits.push({ el: el, x: px, y: py });
+      s.bits.push({ el: el, x: px, y: py, f: f });
     }
   });
 
+  var T = { move: 0.85, clean: 1.6, gap: 0.3 };
   function addStep(tl, k, at, from, marks) {
-    var s = K[k];
-    tl.fromTo(P, { x: from.x, y: from.y, r: from.r }, { x: s.tip[0], y: s.tip[1], r: s.rot, duration: 0.45, ease: 'power2.inOut', immediateRender: false }, at);
-    tl.to(veil[k], { scale: 0.02, duration: 0.5, ease: 'power2.in' }, at + 0.42);
-    tl.to(veil[k], { opacity: 0, duration: 0.16, ease: 'none' }, at + 0.78);
-    s.bits.forEach(function (b, i) {
-      var t = at + 0.46 + i * 0.05;
-      tl.fromTo(b.el, { opacity: 0 }, { opacity: 0.95, duration: 0.05, ease: 'none' }, t);
-      tl.fromTo(b.el, { x: 0, y: 0, scale: 1 }, {
-        x: function () { return (s.tip[0] - b.x) / 1000 * scene.offsetWidth; },
-        y: function () { return (s.tip[1] - b.y) / 1000 * scene.offsetWidth; },
-        scale: 0.35, duration: 0.3, ease: 'power2.in'
-      }, t);
-      tl.to(b.el, { opacity: 0, duration: 0.05, ease: 'none' }, t + 0.27);
+    var s = K[k], tip = s.tip, c = at + T.move;
+    var a = (s.rot + 90) * Math.PI / 180, sw = [Math.cos(a) * 13, Math.sin(a) * 13];
+    /* подлёт */
+    tl.fromTo(P, { x: from.x, y: from.y, r: from.r }, { x: tip[0], y: tip[1], r: s.rot, duration: T.move, ease: 'power3.inOut', immediateRender: false }, at);
+    /* насадка водит туда-обратно, пока тянет */
+    tl.to(P, { x: tip[0] + sw[0], y: tip[1] + sw[1], duration: T.clean / 6, ease: 'sine.inOut', yoyo: true, repeat: 5 }, c);
+    tl.fromTo(glow, { opacity: 0 }, { opacity: 0.85, duration: 0.25, ease: 'power1.out', immediateRender: false }, c);
+    tl.to(glow, { opacity: 0, duration: 0.35, ease: 'power1.in' }, c + T.clean - 0.2);
+    /* чистое место растёт от насадки */
+    tl.fromTo(veil[k], { '--r': 0 }, { '--r': s.R, duration: T.clean, ease: 'power1.inOut', immediateRender: false }, c);
+    tl.to(veil[k], { opacity: 0, duration: 0.3, ease: 'none' }, c + T.clean - 0.25);
+    /* частицы отрываются там, где сейчас край пыли */
+    s.bits.forEach(function (bt) {
+      var t0 = c + 0.05 + bt.f * (T.clean - 0.45), dur = 0.38 + bt.f * 0.12;
+      tl.fromTo(bt.el, { opacity: 0 }, { opacity: 0.95, duration: 0.06, ease: 'none', immediateRender: false }, t0);
+      tl.fromTo(bt.el, { x: 0, y: 0, scale: 1 }, {
+        x: function () { return (tip[0] - bt.x) / 1000 * scene.offsetWidth; },
+        y: function () { return (tip[1] - bt.y) / 1000 * scene.offsetWidth; },
+        scale: 0.25, duration: dur, ease: 'power3.in', immediateRender: false
+      }, t0);
+      tl.to(bt.el, { opacity: 0, duration: 0.08, ease: 'none' }, t0 + dur - 0.08);
     });
-    tl.fromTo(hot[k], { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.22, ease: 'back.out(2.2)' }, at + 0.86);
-    marks.push([at + 0.6, k]);
-    return { x: s.tip[0], y: s.tip[1], r: s.rot };
+    tl.fromTo(hot[k], { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: 'back.out(2.4)', immediateRender: false }, c + T.clean - 0.1);
+    marks.push([c + 0.15, k]);
+    return { x: tip[0], y: tip[1], r: s.rot, end: c + T.clean + T.gap };
   }
   function syncShot(tl, marks, base) {
     var t = tl.time(), k = base;
@@ -148,41 +177,54 @@
   render();
   setShot('goat');
 
+  /* весь дом по кругу: шесть предметов, пауза на чистом доме, пыль оседает обратно, заново */
+  var loopTl = null, userPaused = false, inView = true;
+  var ctl = $('#sceneCtl'), bPlay = $('#scPlay'), bAgain = $('#scAgain');
+  function setPausedUI(p) {
+    bPlay.setAttribute('aria-pressed', p ? 'true' : 'false');
+    bPlay.setAttribute('aria-label', p ? 'Продолжить анимацию' : 'Остановить анимацию');
+    bPlay.title = p ? 'Продолжить' : 'Пауза';
+  }
+  function applyPlay() { if (!loopTl) return; if (userPaused || !inView) loopTl.pause(); else loopTl.resume(); }
+
   function startScene() {
-    if (!gsap || !ST || RM) { sceneStatic(); return; }
-    var mm = gsap.matchMedia();
-
-    /* широкий экран: козёл чистится на загрузке, остальное - прокруткой закреплённого героя */
-    mm.add('(min-width: 1000px)', function () {
-      P.x = REST.x; P.y = REST.y; P.r = REST.r; render(); shotNow = ''; setShot('goat');
-      var m0 = [], loadDone = false;
-      var loadTl = gsap.timeline({ delay: 0.9, onUpdate: function () { render(); }, onComplete: function () { loadDone = true; } });
-      var pos = addStep(loadTl, 'goat', 0, REST, m0);
-      var marks = [], at = 0.1;
-      var tl = gsap.timeline({
-        onUpdate: function () { render(); syncShot(tl, marks, 'goat'); },
-        scrollTrigger: {
-          trigger: hero, start: 'top top', end: '+=240%', pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
-          onUpdate: function (self) { if (!loadDone && self.progress > 0.002) { loadDone = true; loadTl.progress(1); } }
-        }
-      });
-      ORDER.slice(1).forEach(function (k) { pos = addStep(tl, k, at, pos, marks); at += 1.1; });
-      tl.to({}, { duration: 0.25 });
+    if (!gsap || RM) { sceneStatic(); return; }
+    ORDER.forEach(function (k) { K[k].bits.forEach(function (bt) { gsap.set(bt.el, { xPercent: -50, yPercent: -50 }); }); });
+    var marks = [], pos = REST, at = 0;
+    loopTl = gsap.timeline({ delay: 0.9, repeat: -1, onUpdate: function () { render(); syncShot(loopTl, marks, 'goat'); } });
+    ORDER.forEach(function (k) { pos = addStep(loopTl, k, at, pos, marks); at = pos.end; });
+    /* насадка на место, дом чистый */
+    loopTl.to(P, { x: REST.x, y: REST.y, r: REST.r, duration: 0.8, ease: 'power3.inOut' }, at);
+    at += 0.8 + 2.4;
+    /* пыль оседает обратно: точки гаснут, вуали проявляются по очереди */
+    ORDER.forEach(function (k, i) {
+      loopTl.to(hot[k], { scale: 0, autoAlpha: 0, duration: 0.3, ease: 'power2.in' }, at + i * 0.06);
+      loopTl.set(veil[k], { '--r': 0 }, at + 0.35);
+      loopTl.to(veil[k], { opacity: 1, duration: 1.1, ease: 'sine.inOut' }, at + 0.35 + i * 0.12);
     });
+    loopTl.to({}, { duration: 0.6 }, at + 0.35 + 5 * 0.12 + 1.1);
 
-    /* телефон и планшет: вся последовательность играет сама один раз */
-    mm.add('(max-width: 999px)', function () {
-      P.x = REST.x; P.y = REST.y; P.r = REST.r; render(); shotNow = ''; setShot('goat');
-      var marks = [], at = 0, pos = REST;
-      var tl = gsap.timeline({ delay: 0.8, onUpdate: function () { render(); syncShot(tl, marks, 'goat'); } });
-      ORDER.forEach(function (k) { pos = addStep(tl, k, at, pos, marks); at += 1.5; });
-      tl.to(P, { x: REST.x, y: REST.y, r: REST.r, duration: 0.6, ease: 'power2.inOut' }, at);
+    ctl.hidden = false;
+    bPlay.addEventListener('click', function () { userPaused = !userPaused; setPausedUI(userPaused); applyPlay(); });
+    bAgain.addEventListener('click', function () { userPaused = false; setPausedUI(false); loopTl.restart(); applyPlay(); });
+
+    /* после смены ширины пересчитать путь частиц */
+    var lastW = scene.offsetWidth, rt = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        if (scene.offsetWidth === lastW) return;
+        lastW = scene.offsetWidth;
+        var t = loopTl.time(); loopTl.invalidate(); loopTl.time(t);
+      }, 150);
     });
   }
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) {
-      hero.classList.toggle('is-off', !en[0].isIntersecting);
+      inView = en[0].isIntersecting;
+      hero.classList.toggle('is-off', !inView);
+      applyPlay();
     }).observe(hero);
   }
 

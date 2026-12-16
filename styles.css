@@ -132,7 +132,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ly{position:absolute;inset:0;pointer-events:none}
 .ly svg{display:block;width:100%;height:100%;overflow:visible}
 html:not(.js) .veil{display:none}
-.veil{will-change:transform,opacity}
+.veil{--r:0;will-change:opacity;-webkit-mask-image:radial-gradient(ellipse calc(var(--r)*1% + .01%) calc(var(--r)*1.3158% + .01%) at var(--cx) var(--cy),transparent 62%,rgba(0,0,0,.55) 80%,#000 100%);mask-image:radial-gradient(ellipse calc(var(--r)*1% + .01%) calc(var(--r)*1.3158% + .01%) at var(--cx) var(--cy),transparent 62%,rgba(0,0,0,.55) 80%,#000 100%)}
+.scene-ctl{position:absolute;z-index:6;left:1.2%;bottom:1.6%;display:flex;gap:8px}
+.scene-ctl[hidden]{display:none}
+.sc-btn{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(8,18,48,.62);color:#fff;fill:currentColor;cursor:pointer;transition:background .2s,border-color .2s,transform .16s var(--ease)}
+.sc-btn:hover{background:rgba(23,48,124,.85);border-color:var(--y)}
+.sc-btn:active{transform:scale(.94)}
+.sc-btn:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.sc-btn .i-play{display:none}
+.sc-btn[aria-pressed="true"] .i-play{display:block}
+.sc-btn[aria-pressed="true"] .i-pause{display:none}
 .lamp{clip-path:inset(41.1% 30.4% 13.2% 8.4%);background:radial-gradient(ellipse 34% 38% at 60% 52%,rgba(255,226,140,.5),rgba(255,226,140,.14) 55%,transparent 72%);animation:lamp 4.5s ease-in-out infinite alternate}
 @keyframes lamp{from{opacity:.62}to{opacity:1}}
 .smoke i{position:absolute;left:55.3%;top:13.5%;width:3.4%;aspect-ratio:1;border-radius:50%;background:rgba(206,218,250,.34);opacity:0;animation:smoke 8s linear infinite}
@@ -146,7 +155,7 @@ html:not(.js) .veil{display:none}
 .noz{transform-origin:0 0;transform:translate(42%,74%) rotate(-40deg);will-change:transform}
 .noz-bob{animation:bob 2.4s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translate(0,-2px)}to{transform:translate(0,3px)}}
-.bits i{position:absolute;width:1%;aspect-ratio:1;margin:-.5% 0 0 -.5%;border-radius:50%;background:#B4BBCB;opacity:0;will-change:transform,opacity}
+.bits i{position:absolute;width:1%;aspect-ratio:1;border-radius:50%;background:#B4BBCB;opacity:0;transform:translate(-50%,-50%);box-shadow:0 0 6px rgba(214,222,240,.35);will-change:transform,opacity}
 
 .hot{position:absolute;z-index:4;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:5px solid var(--y);background:rgba(12,26,58,.4);opacity:0;visibility:hidden;transform:scale(0);box-shadow:0 4px 14px rgba(8,18,48,.5)}
 .hot::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid var(--y);opacity:0;animation:pulse 2.6s var(--ease) infinite}
@@ -185,7 +194,9 @@ html:not(.js) .veil{display:none}
   .hot{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:4px}
   .hot::after{inset:-8px}
   .shot{top:100%;left:var(--pad);right:var(--pad);width:auto;margin-top:10px}
-  .shot-pics{display:none}
+  .shot-pics{position:absolute;right:0;top:calc(-10px - 71vw);width:22vw;border-width:3px;border-radius:10px;transform:rotate(3deg)}
+  .shot-tag{display:none}
+  .scene-ctl{left:auto;right:var(--pad);bottom:auto;top:38vw}
   .shot-labs{min-height:42px;margin:0}
   .shot-labs a{align-items:center;padding:10px 14px;border-radius:12px;background:var(--navy2);border:1px solid rgba(255,255,255,.14)}
   .shot-labs .ring{margin:0}
