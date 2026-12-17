@@ -219,6 +219,7 @@ section{position:relative}
 .ex-bear{padding-top:clamp(0px,6vw,90px)}
 .ex-media{display:flex;gap:clamp(14px,2vw,28px);align-items:flex-start;margin-top:24px}
 .ex-media .frame{flex:1 1 0;max-width:320px}
+.ex-bear .ex-media .frame{max-width:460px}
 .frame.low{margin-top:clamp(24px,5vw,72px)}
 .ex-conv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.7fr) minmax(0,.95fr) minmax(0,.95fr);gap:clamp(14px,2vw,28px);align-items:start;margin:clamp(56px,8vw,110px) 0}
 .ex-side{display:grid;gap:24px}
