@@ -49,8 +49,102 @@
     if (history.replaceState) history.replaceState(null, '', id === '#top' ? location.pathname + location.search : id);
   });
 
-  /* ---------- герой: грань «до / после» ходит сама, пальцем или мышью можно вести вручную ---------- */
-  var wipes = $$('[data-wipe]'), bPlay = $('#scPlay');
+  /* ---------- герой: насадка стирает пыль с комнаты, курсор или палец ведут её вручную ---------- */
+  function startRoom() {
+    var box = $('#room'), dirty = $('.room-d', box), cv = $('.room-cv', box), noz = $('#noz'), btn = $('#scPlay');
+    if (!gsap || RM || !cv.getContext) { box.classList.add('is-live'); return; }
+    var ctx = cv.getContext('2d'), W = 0, H = 0, R = 0, dpr = 1, brush = null;
+    var pos = { x: 0.2, y: 0.7, o: 0, r: 14 }, last = null, held = false, paused = false, seen = true, dusty = true, tl, idle = 0;
+    function size() {
+      W = box.clientWidth; H = box.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      R = Math.max(H * 0.19, W * 0.1);
+      box.style.setProperty('--rh', H + 'px');
+      brush = document.createElement('canvas'); brush.width = brush.height = Math.ceil(R * 2 * dpr);
+      var b = brush.getContext('2d'), c = brush.width / 2, g = b.createRadialGradient(c, c, 0, c, c, c);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.6, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      b.fillStyle = g; b.fillRect(0, 0, brush.width, brush.height);
+    }
+    function soil() {
+      /* тот же кадр и та же точка, что у object-fit: cover */
+      var iw = dirty.naturalWidth, ih = dirty.naturalHeight, k = Math.max(cv.width / iw, cv.height / ih);
+      var op = getComputedStyle(cv).objectPosition.split(' ');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(dirty, (cv.width - iw * k) * parseFloat(op[0]) / 100, (cv.height - ih * k) * parseFloat(op[1]) / 100, iw * k, ih * k);
+      last = null;
+    }
+    function wipe(x, y) {
+      if (!dusty) { last = null; return; }
+      ctx.globalCompositeOperation = 'destination-out';
+      var f = last || [x, y], d = Math.hypot(x - f[0], y - f[1]), n = Math.max(1, Math.ceil(d / (R * 0.2)));
+      for (var i = 1; i <= n; i++) ctx.drawImage(brush, (f[0] + (x - f[0]) * i / n - R) * dpr, (f[1] + (y - f[1]) * i / n - R) * dpr);
+      last = [x, y];
+    }
+    function place() {
+      noz.style.opacity = pos.o;
+      noz.style.transform = 'translate(' + (pos.x * W - noz.clientWidth / 2).toFixed(1) + 'px,' + (pos.y * H).toFixed(1) + 'px) rotate(' + pos.r.toFixed(1) + 'deg)';
+    }
+    function sync() { if (!tl) return; if (paused || !seen || held) tl.pause(); else tl.resume(); }
+    function build() {
+      if (tl) tl.kill();
+      var work = false, x0 = W > 900 ? 0.16 : 0.02, x1 = 0.98;
+      gsap.set(cv, { opacity: 1 }); pos.o = 0; pos.x = x0; pos.y = 0.68; dusty = true; box.classList.remove('is-clean'); soil();
+      tl = gsap.timeline({ repeat: -1, delay: 0.7, onUpdate: function () { place(); if (work) wipe(pos.x * W, pos.y * H); } });
+      tl.call(function () { work = true; last = null; })
+        .fromTo(pos, { o: 0 }, { o: 1, duration: 0.25 }, 0);
+      var rows = [0.68, 0.47, 0.88, 0.27, 0.07], right = true;
+      rows.forEach(function (y, i) {
+        if (i) tl.to(pos, { y: y, duration: 0.32, ease: 'sine.inOut' });
+        tl.to(pos, { x: right ? x1 : x0, duration: 1.25, ease: 'sine.inOut' }, i ? '-=0.1' : 0.1);
+        tl.to(pos, { r: right ? -16 : 16, duration: 0.5, ease: 'sine.out' }, '<');
+        right = !right;
+      });
+      tl.to(cv, { opacity: 0, duration: 0.45 })
+        .to(pos, { o: 0, duration: 0.3 }, '<')
+        .call(function () { work = false; dusty = false; box.classList.add('is-clean'); })
+        .to({}, { duration: 4 })
+        /* пыль оседает обратно */
+        .call(function () { box.classList.remove('is-clean'); ctx.clearRect(0, 0, cv.width, cv.height); soil(); pos.x = x0; pos.y = 0.68; })
+        .to(cv, { opacity: 1, duration: 1.5, ease: 'sine.inOut' })
+        .call(function () { dusty = true; })
+        .to({}, { duration: 0.6 });
+      sync();
+    }
+    function hand(e) {
+      if (e.pointerType !== 'mouse' && !e.isPrimary) return;
+      if (!dusty || paused) return;
+      var r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (!held) { held = true; last = null; sync(); gsap.set(noz, { transition: 'none' }); }
+      var dx = last ? x - last[0] : 0;
+      pos.r += (Math.max(-22, Math.min(22, -dx * 1.4)) - pos.r) * 0.2;
+      var keep = [pos.x, pos.y]; hand.back = hand.back || keep;
+      pos.x = x / W; pos.y = y / H; pos.o = 1; place(); wipe(x, y);
+      clearTimeout(idle); idle = setTimeout(release, 1500);
+    }
+    function release() {
+      if (!held) return;
+      var b = hand.back; hand.back = null;
+      gsap.to(pos, { x: b[0], y: b[1], duration: 0.5, ease: 'sine.inOut', onUpdate: place, onComplete: function () { held = false; last = null; sync(); } });
+    }
+    box.addEventListener('pointermove', hand);
+    btn.addEventListener('click', function () {
+      paused = !paused;
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      btn.setAttribute('aria-label', paused ? 'Продолжить анимацию' : 'Остановить анимацию');
+      sync();
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; sync(); }).observe(box);
+    function go() { size(); build(); box.classList.add('is-live'); btn.hidden = false; }
+    (dirty.decode ? dirty.decode() : Promise.resolve()).then(go, function () { box.classList.add('is-live'); });
+    var rt = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { if (box.clientWidth !== W || Math.abs(box.clientHeight - H) > 4) { size(); build(); } }, 180);
+    });
+  }
+
+  /* ---------- грань «до / после» ходит сама, пальцем или мышью можно вести вручную ---------- */
+  var wipes = $$('[data-wipe]'), bPlay = $('#wpPlay');
   var userPaused = false, inView = true, tls = [];
   function applyPlay() { tls.forEach(function (t) { if (userPaused || !inView || t.held) t.pause(); else t.resume(); }); }
   function startWipes() {
@@ -186,6 +280,7 @@
   /* старт */
   function ready() {
     body.classList.add('ready');
+    startRoom();
     startWipes();
     if (ST) window.addEventListener('load', function () { ST.refresh(); });
   }

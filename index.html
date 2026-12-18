@@ -22,8 +22,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/GolosText-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/photos/stove-before.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261218-1">
+<link rel="preload" as="image" type="image/webp" href="assets/photos/room-dirty-m.webp" media="(max-width:999px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/photos/room-dirty.webp" media="(min-width:1000px)" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=20261218-2">
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Fresh Solution","description":"Клининговая компания в Алматы: уборка квартир, домов и коммерческих помещений, химчистка мягкой мебели.","url":"https://songokura.github.io/freshsolution/","telephone":"+77074922269","email":"Versavia_venera@mail.ru","image":"https://songokura.github.io/freshsolution/assets/og-image.jpg","areaServed":{"@type":"City","name":"Алматы"},"address":{"@type":"PostalAddress","addressLocality":"Алматы","addressCountry":"KZ"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"22:00"},"priceRange":"от 10 000 ₸"}
@@ -88,8 +89,23 @@
 
 <!-- 1. Герой -->
 <section class="hero" id="top">
-  <i class="hero-rings" aria-hidden="true"></i>
   <div class="hero-in">
+    <div class="room" id="room">
+      <picture><source media="(max-width:999px)" srcset="assets/photos/room-clean-m.webp" width="860" height="808"><img class="room-c" src="assets/photos/room-clean.webp" alt="Чистая гостиная со светлым диваном и ковром" width="2000" height="1333" decoding="async"></picture>
+      <picture><source media="(max-width:999px)" srcset="assets/photos/room-dirty-m.webp" width="860" height="808"><img class="room-d" src="assets/photos/room-dirty.webp" alt="" width="2000" height="1333" decoding="async" aria-hidden="true" fetchpriority="high"></picture>
+      <canvas class="room-cv" aria-hidden="true"></canvas>
+      <i class="glint g1" aria-hidden="true"></i><i class="glint g2" aria-hidden="true"></i><i class="glint g3" aria-hidden="true"></i><i class="glint g4" aria-hidden="true"></i>
+      <svg class="noz" id="noz" viewBox="0 0 120 900" aria-hidden="true">
+        <defs><linearGradient id="nz-t" x1="0" x2="1"><stop offset="0" stop-color="#0E1424"/><stop offset=".28" stop-color="#6F7A94"/><stop offset=".5" stop-color="#39435C"/><stop offset="1" stop-color="#0B101D"/></linearGradient><linearGradient id="nz-y" x1="0" x2="1"><stop offset="0" stop-color="#A87C00"/><stop offset=".3" stop-color="#FFD84F"/><stop offset=".62" stop-color="#F0B400"/><stop offset="1" stop-color="#8F6900"/></linearGradient><linearGradient id="nz-g" x1="0" x2="1"><stop offset="0" stop-color="#A9B6CC" stop-opacity=".75"/><stop offset=".3" stop-color="#F4F8FF" stop-opacity=".5"/><stop offset=".7" stop-color="#8E9CB6" stop-opacity=".45"/><stop offset="1" stop-color="#5E6B86" stop-opacity=".8"/></linearGradient></defs>
+        <path d="M49 130h22v770H49z" fill="url(#nz-t)"/>
+        <path d="M44 128h32l-3 46H47z" fill="#1A2236"/>
+        <path d="M41 92h38l2 40H39z" fill="url(#nz-y)"/><path d="M40 103h40M40 112h40M39 121h42" stroke="#7A5A00" stroke-opacity=".55" stroke-width="1.6"/>
+        <path d="M5 13h110c-4 26-22 52-34 81H39C27 65 9 39 5 13z" fill="url(#nz-g)"/>
+        <path d="M24 18c6 22 18 46 24 72M96 18c-6 22-18 46-24 72" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.4"/>
+        <path d="M30 20c5 18 14 40 20 62" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="2" y="4" width="116" height="10" rx="3" fill="#20293F"/><path d="M6 6.5h108" stroke="#9AA7C2" stroke-width="1.4"/>
+      </svg>
+    </div>
     <div class="hero-txt">
       <h1 class="hi">Уборка и&nbsp;химчистка мебели <span class="y">в&nbsp;Алматы</span></h1>
       <p class="lead hi">Уборка - от&nbsp;15&nbsp;000&nbsp;₸ <br>Химчистка - от&nbsp;10&nbsp;000&nbsp;₸</p>
@@ -98,21 +114,7 @@
         <a class="btn btn-o" href="tel:+77074922269"><svg width="20" height="20" aria-hidden="true"><use href="#ic-tel"/></svg>Позвонить</a>
       </div>
     </div>
-    <div class="wipes" id="wipes">
-      <figure class="wipe w1" data-wipe role="group" aria-label="Плита: до и после уборки">
-        <img src="assets/photos/stove-after.webp" alt="Плита после уборки" width="900" height="1260" fetchpriority="high" decoding="async">
-        <img class="wipe-a" src="assets/photos/stove-before.webp" alt="Плита до уборки" width="900" height="1260" fetchpriority="high" decoding="async">
-        <i class="wipe-bar" aria-hidden="true"></i>
-        <span class="wipe-t t-a" aria-hidden="true">До</span><span class="wipe-t t-b" aria-hidden="true">После</span>
-      </figure>
-      <figure class="wipe w2" data-wipe role="group" aria-label="Кухонная мойка: до и после уборки">
-        <img src="assets/photos/sink-after.webp" alt="Кухонная мойка после уборки" width="900" height="1260" decoding="async">
-        <img class="wipe-a" src="assets/photos/sink-before.webp" alt="Кухонная мойка до уборки" width="900" height="1260" decoding="async">
-        <i class="wipe-bar" aria-hidden="true"></i>
-        <span class="wipe-t t-a" aria-hidden="true">До</span><span class="wipe-t t-b" aria-hidden="true">После</span>
-      </figure>
-      <button class="sc-btn wipes-ctl" id="scPlay" type="button" aria-label="Остановить анимацию" aria-pressed="false" hidden><svg class="i-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></button>
-    </div>
+    <button class="sc-btn room-ctl" id="scPlay" type="button" aria-label="Остановить анимацию" aria-pressed="false" hidden><svg class="i-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></button>
   </div>
 </section>
 
@@ -192,6 +194,27 @@
       <p class="kicker rv">До и после</p>
       <h2 class="rv">Квартира до и после уборки</h2>
     </header>
+    <div class="wipes" id="wipes">
+      <div class="wipe-item rv">
+      <figure class="wipe w1" data-wipe role="group" aria-label="Плита: до и после уборки">
+        <img src="assets/photos/stove-after.webp" alt="Плита после уборки" width="900" height="1260" loading="lazy" decoding="async">
+        <img class="wipe-a" src="assets/photos/stove-before.webp" alt="Плита до уборки" width="900" height="1260" loading="lazy" decoding="async">
+        <i class="wipe-bar" aria-hidden="true"></i>
+        <span class="wipe-t t-a" aria-hidden="true">До</span><span class="wipe-t t-b" aria-hidden="true">После</span>
+      </figure>
+        <h3>Плита</h3>
+      </div>
+      <div class="wipe-item rv">
+      <figure class="wipe w2" data-wipe role="group" aria-label="Кухонная мойка: до и после уборки">
+        <img src="assets/photos/sink-after.webp" alt="Кухонная мойка после уборки" width="900" height="1260" loading="lazy" decoding="async">
+        <img class="wipe-a" src="assets/photos/sink-before.webp" alt="Кухонная мойка до уборки" width="900" height="1260" loading="lazy" decoding="async">
+        <i class="wipe-bar" aria-hidden="true"></i>
+        <span class="wipe-t t-a" aria-hidden="true">До</span><span class="wipe-t t-b" aria-hidden="true">После</span>
+      </figure>
+        <h3>Мойка</h3>
+      </div>
+      <button class="sc-btn wipes-ctl" id="wpPlay" type="button" aria-label="Остановить анимацию" aria-pressed="false" hidden><svg class="i-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></button>
+    </div>
     <div class="pairs">
       <article class="pair rv">
         <div class="pair-pics">
@@ -472,6 +495,6 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="script.js?v=20261218-1" defer></script>
+<script src="script.js?v=20261218-2" defer></script>
 </body>
 </html>
