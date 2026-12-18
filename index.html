@@ -22,7 +22,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/GolosText-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261217-2">
+<link rel="preload" href="assets/photos/stove-before.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=20261218-1">
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Fresh Solution","description":"Клининговая компания в Алматы: уборка квартир, домов и коммерческих помещений, химчистка мягкой мебели.","url":"https://songokura.github.io/freshsolution/","telephone":"+77074922269","email":"Versavia_venera@mail.ru","image":"https://songokura.github.io/freshsolution/assets/og-image.jpg","areaServed":{"@type":"City","name":"Алматы"},"address":{"@type":"PostalAddress","addressLocality":"Алматы","addressCountry":"KZ"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"22:00"},"priceRange":"от 10 000 ₸"}
@@ -37,106 +38,7 @@
     <symbol id="ic-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></symbol>
     <symbol id="ic-arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="ic-ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-
-    <!-- пылевая вуаль: предмет становится серым силуэтом с крапом -->
-    <filter id="f-dust" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-      <feColorMatrix in="SourceGraphic" type="matrix" values=".10 .22 .05 0 .43  .10 .22 .05 0 .46  .10 .22 .05 0 .52  0 0 0 1 0" result="g"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .86  0 0 0 0 .88  0 0 0 0 .93  0 0 0 -2.2 1.25" result="n2"/>
-      <feComposite in="n2" in2="g" operator="in" result="sp"/>
-      <feMerge><feMergeNode in="g"/><feMergeNode in="sp"/></feMerge>
-    </filter>
-
-    <linearGradient id="g-wall" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#B99F7C"/><stop offset=".3" stop-color="#D9C3A1"/><stop offset=".78" stop-color="#EBD8B6"/><stop offset="1" stop-color="#C9B08B"/>
-    </linearGradient>
-    <linearGradient id="g-attic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E5A46"/><stop offset="1" stop-color="#A88C68"/></linearGradient>
-    <linearGradient id="g-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6444"/><stop offset="1" stop-color="#A87C55"/></linearGradient>
-    <linearGradient id="g-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27409A"/><stop offset="1" stop-color="#16265F"/></linearGradient>
-    <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFE0FF" stop-opacity=".85"/><stop offset=".5" stop-color="#6FA8F5" stop-opacity=".45"/><stop offset="1" stop-color="#9CC8FF" stop-opacity=".7"/></linearGradient>
-    <linearGradient id="g-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F2156"/><stop offset="1" stop-color="#3559C4"/></linearGradient>
-
-    <!-- предметы сцены: рисунок один, цветная копия и вуаль берут его через use -->
-    <g id="a-goat">
-      <ellipse cx="200" cy="456" rx="42" ry="50" fill="#70492B"/>
-      <ellipse cx="200" cy="456" rx="34" ry="42" fill="#8A5E3A"/>
-      <path d="M190 382C180 340 152 318 120 328c24 8 42 26 52 58z" fill="#4A3526"/>
-      <path d="M210 382c10-42 38-64 70-54-24 8-42 26-52 58z" fill="#4A3526"/>
-      <path d="M140 331l8 12M156 340l7 12M168 354l7 11M260 331l-8 12M244 340l-7 12M232 354l-7 11" stroke="#2E2018" stroke-width="3" stroke-linecap="round"/>
-      <path d="M164 474c-8-44 0-66 16-80h40c16 14 24 36 16 80-22 16-50 16-72 0z" fill="#9B7E5E"/>
-      <path d="M176 470c-2-30 4-52 14-64h20c10 12 16 34 14 64-16 8-32 8-48 0z" fill="#B89C7A"/>
-      <ellipse cx="170" cy="392" rx="13" ry="6" transform="rotate(-24 170 392)" fill="#8B6F52"/>
-      <ellipse cx="230" cy="392" rx="13" ry="6" transform="rotate(24 230 392)" fill="#8B6F52"/>
-      <path d="M183 386q17-12 34 0l-4 42q-2 20-13 22-11-2-13-22z" fill="#CDB491"/>
-      <path d="M194 392h12l-2 40h-8z" fill="#E2CDAC" opacity=".7"/>
-      <ellipse cx="200" cy="443" rx="8" ry="5" fill="#3A2A20"/>
-      <circle cx="189" cy="404" r="3.2" fill="#22160F"/><circle cx="211" cy="404" r="3.2" fill="#22160F"/>
-      <path d="M195 450l5 22 5-22z" fill="#7A5F45"/>
-    </g>
-
-    <g id="a-bear">
-      <path d="M492 634l12-36 34-26 62-10 52 8 32 28 12 36z" fill="#6C6661"/>
-      <path d="M538 572l62-10-8 40-62 4z" fill="#8B857E"/>
-      <path d="M652 570l32 28 12 36h-56l-10-36z" fill="#55504C"/>
-      <path d="M504 598l26 8 62-4 38-6" fill="none" stroke="#4A4541" stroke-width="2"/>
-      <path d="M546 534l-3 34h18l5-32zM638 532l3 36h18l5-38z" fill="#4E2F1A"/>
-      <path d="M672 520c4-40-22-64-60-64-22-8-46-4-64 6-12-4-24 0-32 10-8-2-16 6-18 16l-12 12c-4 4-4 10 2 12l18 4c6 12 18 20 30 22v28h20l2-26c22 8 52 8 72 0l2 26h22l6-28c8-4 12-10 12-18z" fill="#6B4428"/>
-      <path d="M536 538c-12-2-24-10-30-22l14-2c8 10 22 16 38 16 22 8 52 8 72 0l-2 10c-20 8-50 8-72 0z" fill="#573619"/>
-      <path d="M612 456c-22-8-46-4-64 6 20-2 44 0 62 10 20 8 34 22 40 40 8-22-10-50-38-56z" fill="#7E5434"/>
-      <circle cx="522" cy="466" r="8" fill="#573619"/><circle cx="522" cy="466" r="4" fill="#8A6040"/>
-      <path d="M498 488l-12 12c-4 4-4 10 2 12l14 3c2-8 2-18-4-27z" fill="#9A7350"/>
-      <circle cx="486" cy="505" r="3.4" fill="#1E130C"/><circle cx="506" cy="489" r="2.4" fill="#1E130C"/>
-    </g>
-
-    <g id="a-sofa">
-      <rect x="146" y="620" width="10" height="9" fill="#22160F"/><rect x="314" y="620" width="10" height="9" fill="#22160F"/>
-      <rect x="142" y="522" width="186" height="76" rx="16" fill="#2450D8"/>
-      <rect x="150" y="530" width="82" height="52" rx="10" fill="#3B66EE"/><rect x="238" y="530" width="82" height="52" rx="10" fill="#3B66EE"/>
-      <rect x="140" y="602" width="190" height="20" rx="5" fill="#1A3AA6"/>
-      <rect x="152" y="576" width="166" height="32" rx="9" fill="#4A74F5"/>
-      <path d="M235 578v28" stroke="#2450D8" stroke-width="2"/>
-      <rect x="124" y="550" width="32" height="72" rx="13" fill="#1D43BC"/><rect x="314" y="550" width="32" height="72" rx="13" fill="#1D43BC"/>
-      <rect x="168" y="540" width="40" height="34" rx="8" transform="rotate(-8 188 557)" fill="#FFC81E"/>
-      <rect x="266" y="542" width="38" height="32" rx="8" transform="rotate(7 285 558)" fill="#EEF2FF"/>
-      <rect x="364" y="624" width="8" height="6" fill="#22160F"/><rect x="414" y="624" width="8" height="6" fill="#22160F"/>
-      <rect x="358" y="588" width="70" height="38" rx="10" fill="#C27C42"/>
-      <rect x="358" y="588" width="70" height="15" rx="8" fill="#DB9A60"/>
-    </g>
-
-    <g id="a-conv">
-      <path d="M258 638h194l10 18H248z" fill="#D8C2A0"/>
-      <path d="M264 641h182l7 12H257z" fill="#1A2140"/>
-      <path d="M272 641l-4 12M284 641l-3 12M296 641l-3 12M308 641l-2 12M320 641l-2 12M332 641l-1 12M344 641v12M356 641v12M368 641l1 12M380 641l1 12M392 641l2 12M404 641l2 12M416 641l3 12M428 641l3 12M440 641l4 12" stroke="#C7D2EE" stroke-width="3"/>
-      <path d="M264 641h182" stroke="#FFC81E" stroke-width="1.6"/>
-    </g>
-
-    <g id="a-floor">
-      <rect x="84" y="596" width="612" height="64" fill="url(#g-floor)"/>
-      <path d="M84 612h612M84 630h612M84 648h612" stroke="#7A5638" stroke-width="1.4" opacity=".7"/>
-      <path d="M150 596v16M290 612v18M470 596v16M610 612v18M210 630v18M400 630v18M560 648v12M330 648v12" stroke="#7A5638" stroke-width="1.4" opacity=".7"/>
-      <path d="M110 660l40-64h46l-40 64zM470 660l40-64h18l-40 64zM610 660l40-64h30l-40 64z" fill="#fff" opacity=".2"/>
-    </g>
-    <g id="a-floor-dust">
-      <rect x="84" y="596" width="612" height="64" fill="#8D95A6"/>
-      <ellipse cx="180" cy="640" rx="54" ry="9" fill="#737B8D"/><ellipse cx="560" cy="646" rx="70" ry="8" fill="#737B8D"/>
-      <ellipse cx="380" cy="612" rx="60" ry="6" fill="#A3AABA"/><ellipse cx="640" cy="610" rx="34" ry="5" fill="#A3AABA"/>
-      <path d="M120 606h22M250 618h30M452 632h24M300 650h28M620 628h20" stroke="#6A7183" stroke-width="3" stroke-linecap="round"/>
-    </g>
-
-    <g id="a-pav">
-      <rect x="768" y="676" width="200" height="14" rx="2" fill="#40528A"/>
-      <rect x="782" y="590" width="172" height="86" fill="#0E1B45"/>
-      <rect x="784" y="592" width="52" height="84" fill="url(#g-glass)"/><rect x="842" y="592" width="52" height="84" fill="url(#g-glass)"/><rect x="900" y="592" width="52" height="84" fill="url(#g-glass)"/>
-      <path d="M790 668l34-66h8l-34 66zM850 668l34-66h5l-34 66zM912 660l26-52h7l-26 52z" fill="#fff" opacity=".55"/>
-      <path d="M781 590v86M839 590v86M897 590v86M955 590v86" stroke="#DCE5F8" stroke-width="6"/>
-      <path d="M778 634h180" stroke="#DCE5F8" stroke-width="3"/>
-      <path d="M756 592l112-66 112 66z" fill="#8493BC"/>
-      <path d="M868 526v66M826 551v41M910 551v41M792 571v21M944 571v21" stroke="#62719C" stroke-width="2"/>
-      <path d="M756 592l112-66 112 66" fill="none" stroke="#B4C1E4" stroke-width="3" stroke-linejoin="round"/>
-      <rect x="762" y="588" width="212" height="8" rx="2" fill="#5A6996"/>
-    </g>
-
-    <!-- горы Заилийского Алатау: общий рисунок для героя и блока контактов -->
+    <!-- горы Заилийского Алатау: рисунок для блока контактов -->
     <symbol id="mnt" viewBox="0 0 2400 420" preserveAspectRatio="xMidYMax slice">
       <path d="M0 300 80 250 160 270 260 180 330 230 420 140 500 210 590 160 680 240 780 120 860 200 960 150 1040 230 1140 110 1230 190 1320 150 1420 240 1520 130 1600 200 1700 160 1790 230 1890 120 1980 210 2080 170 2180 250 2280 190 2400 260V420H0z" fill="#1F3A8C"/>
       <g fill="#D5E0FF" opacity=".78"><path d="M260 180l24 22-12-4-11 12-12-13-13 6z"/><path d="M420 140l24 22-12-4-11 12-12-13-13 6z"/><path d="M590 160l24 22-12-4-11 12-12-13-13 6z"/><path d="M780 120l24 22-12-4-11 12-12-13-13 6z"/><path d="M960 150l24 22-12-4-11 12-12-13-13 6z"/><path d="M1140 110l24 22-12-4-11 12-12-13-13 6z"/><path d="M1320 150l24 22-12-4-11 12-12-13-13 6z"/><path d="M1520 130l24 22-12-4-11 12-12-13-13 6z"/><path d="M1700 160l24 22-12-4-11 12-12-13-13 6z"/><path d="M1890 120l24 22-12-4-11 12-12-13-13 6z"/><path d="M2080 170l24 22-12-4-11 12-12-13-13 6z"/><path d="M2280 190l24 22-12-4-11 12-12-13-13 6z"/></g>
@@ -145,7 +47,6 @@
       <path d="M0 420V372l9-31l10 31h10l12-25l12 25l11-28l11 28h4l11-25l12 25l7-27l7 27h10l10-26l10 26l7-57l8 57h10l7-58l7 58l8-25l9 25h10l7-36l7 36l11-30l11 30h4l10-31l10 31l11-41l12 41l7-58l8 58l9-28l10 28l11-25l12 25l10-56l11 56h10l13-42l13 42h10l11-51l12 51h4l9-37l9 37l12-37l13 37l11-41l12 41h10l9-50l10 50h4l11-26l12 26l11-48l11 48l13-43l13 43l10-48l11 48l12-26l12 26h4l9-44l10 44h10l11-51l12 51l7-39l8 39h10l12-26l13 26l12-41l13 41h10l9-46l9 46h4l7-51l7 51h4l8-29l8 29h10l7-35l7 35h4l8-37l8 37h10l10-53l10 53l8-50l8 50h10l11-39l11 39l10-57l10 57h4l12-48l13 48h4l12-46l12 46l8-27l8 27l8-36l8 36l7-53l7 53l9-40l9 40l8-48l8 48h4l11-58l12 58h4l8-54l8 54l10-57l11 57h10l10-47l10 47h10l7-52l8 52h10l7-34l7 34l8-50l9 50l7-43l8 43l7-22l8 22l11-28l11 28h4l11-23l12 23l8-46l9 46l12-38l12 38h4l11-45l12 45h10l7-29l8 29h10l10-52l11 52h10l9-27l9 27l7-43l8 43h4l10-32l11 32l8-55l9 55h4l8-56l8 56l13-55l13 55h4l12-27l12 27h4l11-45l11 45l9-36l10 36h4l12-36l12 36l13-37l13 37h10l12-36l13 36l11-53l11 53h4l12-23l13 23l13-39l13 39h10l9-34l9 34h4l10-44l11 44h4l7-36l8 36l8-52l9 52l9-35l10 35h10l11-22l12 22h10l12-44l12 44l12-29l12 29h10l13-34l13 34h10l8-49l8 49h4l7-47l8 47h10l10-27l10 27l8-30l8 30l8-51l8 51l11-52l12 52h4l8-57l8 57l7-22l7 22l11-30l11 30h10l8-35l9 35l9-35l9 35h4l11-37l11 37h4l9-56l9 56h10l8-25l8 25h4V420z" fill="#0A1636"/>
     </symbol>
     <linearGradient id="g-haze" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#3A5CCB" stop-opacity="0"/><stop offset="1" stop-color="#4A6CE0" stop-opacity=".55"/></linearGradient>
-    <radialGradient id="g-suck"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".9"/><stop offset=".45" stop-color="#D9E3FF" stop-opacity=".35"/><stop offset="1" stop-color="#D9E3FF" stop-opacity="0"/></radialGradient>
   </defs>
 </svg>
 
@@ -153,10 +54,11 @@
   <div class="hdr-in">
     <a class="logo" href="#top" aria-label="Fresh Solution - на первый экран">Fresh Solution</a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#slozhnye-raboty">Сложные работы</a>
       <a href="#uborka">Уборка</a>
+      <a href="#do-i-posle">До и после</a>
       <a href="#himchistka">Химчистка</a>
-      <a href="#obekty">Объекты</a>
+      <a href="#slozhnye-raboty">Сложные работы</a>
+      <a href="#obekty">О компании</a>
       <a href="#kontakty">Контакты</a>
     </nav>
     <div class="hdr-right">
@@ -169,10 +71,11 @@
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="Меню">
-    <a href="#slozhnye-raboty">Сложные работы</a>
     <a href="#uborka">Уборка</a>
+    <a href="#do-i-posle">До и после</a>
     <a href="#himchistka">Химчистка</a>
-    <a href="#obekty">Объекты</a>
+    <a href="#slozhnye-raboty">Сложные работы</a>
+    <a href="#obekty">О компании</a>
     <a href="#kontakty">Контакты</a>
   </nav>
   <div class="menu-cta">
@@ -185,200 +88,35 @@
 
 <!-- 1. Герой -->
 <section class="hero" id="top">
-  <div class="sky" aria-hidden="true">
-    <i class="stars s1"></i><i class="stars s2"></i><i class="stars s3"></i>
-    <i class="moon"></i>
-    <svg class="mnt"><use href="#mnt"/></svg>
-    <i class="ground"></i>
-  </div>
-
+  <i class="hero-rings" aria-hidden="true"></i>
   <div class="hero-in">
     <div class="hero-txt">
-      <p class="kicker hi">Алматы и пригород · Выезд к клиенту · Без выходных</p>
-      <h1 class="hi"><span>Уборка и химчистка мебели в&nbsp;Алматы.</span> <span class="y">Берёмся за сложные работы</span></h1>
-      <p class="lead hi">Уборка - от&nbsp;15&nbsp;000&nbsp;₸, химчистка - от&nbsp;10&nbsp;000&nbsp;₸. Работаем в Алматы и ближайших посёлках ежедневно с&nbsp;7:00 до&nbsp;22:00.</p>
+      <h1 class="hi">Уборка и&nbsp;химчистка мебели <span class="y">в&nbsp;Алматы</span></h1>
+      <p class="lead hi">Уборка - от&nbsp;15&nbsp;000&nbsp;₸ <br>Химчистка - от&nbsp;10&nbsp;000&nbsp;₸</p>
       <div class="hero-btns hi">
         <a class="btn btn-y" href="https://wa.me/77074922269?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%83%D0%B1%D0%BE%D1%80%D0%BA%D1%83%20%D0%B8%D0%BB%D0%B8%20%D1%85%D0%B8%D0%BC%D1%87%D0%B8%D1%81%D1%82%D0%BA%D1%83.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C." target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#ic-wa"/></svg>Написать в WhatsApp</a>
         <a class="btn btn-o" href="tel:+77074922269"><svg width="20" height="20" aria-hidden="true"><use href="#ic-tel"/></svg>Позвонить</a>
       </div>
     </div>
-
-    <div class="scene" id="scene">
-      <!-- дом в разрезе -->
-      <div class="ly ly-house" aria-hidden="true">
-        <svg viewBox="0 0 1000 760">
-          <rect x="0" y="690" width="1000" height="70" fill="#081229"/>
-          <path d="M700 706h28M744 706h22M40 712h30M960 710h30M600 724h40M300 730h50M850 734h44" stroke="#1B2C66" stroke-width="3" stroke-linecap="round"/>
-          <rect x="548" y="146" width="42" height="100" fill="#7C5346"/><rect x="542" y="140" width="54" height="12" rx="2" fill="#5E3D34"/>
-          <path d="M548 176h42M548 206h42M562 152v24M576 176v30M562 206v30" stroke="#5E3D34" stroke-width="2"/>
-          <path d="M78 314 390 124l312 190z" fill="url(#g-attic)"/>
-          <path d="M150 272h480M212 234h356M274 196h232M336 158h108" stroke="#5C4A3A" stroke-width="1.6" opacity=".6"/>
-          <circle cx="390" cy="236" r="34" fill="#5C4A3A"/><circle cx="390" cy="236" r="27" fill="#FFD98A"/>
-          <path d="M390 209v54M363 236h54" stroke="#5C4A3A" stroke-width="4"/>
-          <path d="M18 324 390 94l372 230-16 14L390 124 34 338z" fill="url(#g-roof)"/>
-          <path d="M18 324 390 94l372 230" fill="none" stroke="#6F8DF7" stroke-width="3" stroke-linejoin="round"/>
-          <rect x="70" y="312" width="640" height="284" fill="url(#g-wall)"/>
-          <path d="M84 350h612M84 376h612M84 402h612M84 428h612M84 454h612M84 480h612M84 506h612M84 532h612M84 558h612M84 584h612" stroke="#BBA27C" stroke-width="1.6" opacity=".75"/>
-          <rect x="70" y="312" width="640" height="14" fill="#8C6F4B"/>
-          <rect x="304" y="360" width="152" height="140" rx="4" fill="#7A5D3E"/>
-          <rect x="312" y="368" width="136" height="124" fill="url(#g-win)"/>
-          <path d="M312 470l26-30 20 18 30-40 26 30 18-16 16 22v38H312z" fill="#1A2F73"/>
-          <path d="M388 418l10 14-6-3-5 6-4-7z" fill="#D5E0FF" opacity=".8"/>
-          <circle cx="336" cy="388" r="1.6" fill="#fff"/><circle cx="420" cy="382" r="1.4" fill="#fff"/><circle cx="372" cy="398" r="1.2" fill="#fff"/><circle cx="432" cy="410" r="1.2" fill="#fff"/>
-          <path d="M380 368v124M312 430h136" stroke="#7A5D3E" stroke-width="5"/>
-          <rect x="296" y="498" width="168" height="8" rx="2" fill="#8C6F4B"/>
-          <path d="M600 326v30" stroke="#3A2A20" stroke-width="2"/>
-          <path d="M580 356h40l14 28h-68z" fill="#FFC81E"/><ellipse cx="600" cy="386" rx="12" ry="6" fill="#FFF3C4"/>
-          <rect x="84" y="590" width="612" height="6" fill="#A98A62"/>
-          <use href="#a-floor"/>
-          <rect x="70" y="326" width="14" height="334" fill="#7A5D3E"/><rect x="696" y="326" width="14" height="334" fill="#7A5D3E"/>
-          <rect x="58" y="660" width="664" height="30" fill="#33447C"/>
-          <path d="M58 674h664M130 660v14M230 674v16M330 660v14M430 674v16M530 660v14M630 674v16" stroke="#22316A" stroke-width="2"/>
-        </svg>
-      </div>
-      <i class="ly lamp" aria-hidden="true"></i>
-      <div class="ly smoke" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="ly motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-
-      <!-- предметы: цветной слой и вуаль пыли -->
-      <div class="ly veil" data-k="floor" aria-hidden="true"><svg viewBox="0 0 1000 760"><use href="#a-floor-dust"/></svg></div>
-      <div class="ly obj" aria-hidden="true"><svg viewBox="0 0 1000 760"><use href="#a-conv"/></svg></div>
-      <div class="ly veil" data-k="conv" aria-hidden="true"><svg viewBox="0 0 1000 760"><use href="#a-conv" filter="url(#f-dust)"/></svg></div>
-      <div class="ly obj" aria-hidden="true"><svg viewBox="0 0 1000 760"><use href="#a-sofa"/></svg></div>
-      <div class="ly veil" data-k="sofa" aria-hidden="true"><svg viewBox="0 0 1000 760"><use href="#a-sofa" filter="url(#f-dust)"/></svg></div>
-      <div class="ly obj" aria-hidden="true"><svg viewBox="0 0 1000 760"><use href="#a-bear"/></svg></div>
-      <div class="ly veil" data-k="bear" aria-hidden="true"><svg viewBox="0 0 1000 760"><use href="#a-bear" filter="url(#f-dust)"/></svg></div>
-      <div class="ly obj" aria-hidden="true"><svg viewBox="0 0 1000 760"><use href="#a-goat"/></svg></div>
-      <div class="ly veil" data-k="goat" aria-hidden="true"><svg viewBox="0 0 1000 760"><use href="#a-goat" filter="url(#f-dust)"/></svg></div>
-      <div class="ly obj" aria-hidden="true"><svg viewBox="0 0 1000 760"><use href="#a-pav"/></svg></div>
-      <div class="ly veil" data-k="pav" aria-hidden="true"><svg viewBox="0 0 1000 760"><use href="#a-pav" filter="url(#f-dust)"/></svg></div>
-
-      <!-- экстрактор: корпус, шланг, насадка -->
-      <div class="ly" aria-hidden="true">
-        <svg viewBox="0 0 1000 760">
-          <path id="hose" d="M462 586Q500 650 560 600" fill="none" stroke="#141C3C" stroke-width="8" stroke-linecap="round"/>
-          <path id="hose2" d="M462 586Q500 650 560 600" fill="none" stroke="#4A5A94" stroke-width="8" stroke-dasharray="2 5"/>
-          <circle cx="449" cy="630" r="6" fill="#141C3C"/><circle cx="475" cy="630" r="6" fill="#141C3C"/>
-          <rect x="442" y="594" width="40" height="34" rx="7" fill="#FFC81E"/>
-          <rect x="442" y="584" width="40" height="16" rx="6" fill="#1C2650"/>
-          <rect x="450" y="606" width="24" height="5" rx="2.5" fill="#1C2650"/>
-        </svg>
-      </div>
-      <div class="ly noz" id="noz" aria-hidden="true">
-        <svg viewBox="0 0 1000 760"><g class="noz-bob">
-          <circle id="nozGlow" cx="-6" cy="0" r="34" fill="url(#g-suck)" opacity="0"/>
-          <path d="M0-15v30l36-8V-7z" fill="#DDE9FF" fill-opacity=".6" stroke="#EEF4FF" stroke-width="1.5" stroke-linejoin="round"/>
-          <rect x="48" y="-6" width="64" height="12" rx="6" fill="#8C97B3"/>
-          <rect x="34" y="-10" width="16" height="20" rx="4" fill="#FFC81E"/>
-          <path d="M39-10v20M45-10v20" stroke="#D9A400" stroke-width="1.5"/>
-        </g></svg>
-      </div>
-      <div class="ly bits" id="bits" aria-hidden="true"></div>
-
-      <!-- точки услуг на очищенных предметах -->
-      <a class="hot" data-k="goat" href="#slozhnye-raboty" style="left:26.4%;top:63%" aria-label="Чучела - чистка экстрактором"></a>
-      <a class="hot" data-k="bear" href="#slozhnye-raboty" style="left:67.6%;top:79%" aria-label="Чучела - чистка экстрактором"></a>
-      <a class="hot" data-k="sofa" href="#himchistka" style="left:33%;top:72.4%" aria-label="Мягкая мебель - химчистка"></a>
-      <a class="hot" data-k="conv" href="#slozhnye-raboty" style="left:44%;top:85.2%" aria-label="Внутрипольные конвекторы - чистка"></a>
-      <a class="hot" data-k="pav" href="#slozhnye-raboty" style="left:95.4%;top:80%" aria-label="Стеклянный павильон - мойка"></a>
-      <a class="hot" data-k="floor" href="#uborka" style="left:57%;top:85.4%" aria-label="Полы и поверхности - уборка"></a>
-
-      <!-- управление циклом -->
-      <div class="scene-ctl" id="sceneCtl" hidden>
-        <button type="button" class="sc-btn" id="scPlay" aria-pressed="false" aria-label="Остановить анимацию" title="Пауза">
-          <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
-          <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-        </button>
-        <button type="button" class="sc-btn" id="scAgain" aria-label="Показать анимацию сначала" title="Сначала">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <!-- рамка с настоящим кадром и подпись услуги -->
-      <div class="shot" id="shot">
-        <div class="shot-pics">
-          <img data-k="goat" data-src="assets/photos/goat-uniform.webp" alt="Сотрудница Fresh Solution чистит экстрактором чучело горного козла" width="1086" height="1448">
-          <img data-k="bear" data-src="assets/photos/bear-uniform.webp" alt="Чистка чучела медведя экстрактором в частном доме" width="1086" height="1448">
-          <img data-k="sofa" data-src="assets/photos/card-67.webp" alt="Химчистка пуфа экстрактором" width="478" height="850">
-          <img data-k="conv" data-src="assets/photos/card-85.webp" alt="Чистка внутрипольного конвектора со снятой решёткой" width="576" height="768">
-          <img data-k="pav" data-src="assets/photos/card-20.webp" alt="Мойка стёкол уличного павильона" width="478" height="850">
-          <img data-k="floor" data-src="assets/photos/card-38.webp" alt="Квартира после уборки: прихожая" width="478" height="850">
-          <span class="shot-tag">Съёмка с объекта</span>
-        </div>
-        <div class="shot-labs">
-          <a data-k="goat" href="#slozhnye-raboty" class="is-on"><i class="ring"></i><span>Чучела - чистка экстрактором</span></a>
-          <a data-k="bear" href="#slozhnye-raboty"><i class="ring"></i><span>Чучела - чистка экстрактором</span></a>
-          <a data-k="sofa" href="#himchistka"><i class="ring"></i><span>Мягкая мебель - химчистка</span></a>
-          <a data-k="conv" href="#slozhnye-raboty"><i class="ring"></i><span>Внутрипольные конвекторы - чистка</span></a>
-          <a data-k="pav" href="#slozhnye-raboty"><i class="ring"></i><span>Стеклянный павильон - мойка</span></a>
-          <a data-k="floor" href="#uborka"><i class="ring"></i><span>Полы и поверхности - уборка</span></a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <i class="scroll-cue" aria-hidden="true"></i>
-</section>
-
-<!-- 2. Сложные работы -->
-<section class="works" id="slozhnye-raboty">
-  <svg class="hoseline" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
-    <path pathLength="1" d="M60 0C60 90 14 110 14 200s92 110 92 200-92 110-92 200 92 110 92 200-46 110-46 200" />
-  </svg>
-  <div class="wrap">
-    <header class="head">
-      <p class="kicker rv">Сложные работы</p>
-      <h2 class="rv">Нестандартные предметы и поверхности</h2>
-      <p class="lead rv">Кроме квартир и диванов чистим то, что требует аккуратной ручной работы. Ниже - съёмка с объектов компании.</p>
-    </header>
-
-    <div class="ex-row r1">
-      <article class="ex ex-goat">
-        <figure class="frame"><img src="assets/photos/goat-uniform.webp" alt="Сотрудница Fresh Solution чистит экстрактором чучело горного козла" width="1086" height="1448" loading="lazy" decoding="async"></figure>
-        <h3 class="ex-cap rv"><i class="ring"></i>Чистка чучела горного козла экстрактором</h3>
-      </article>
-      <article class="ex ex-bear">
-        <h3 class="ex-cap rv"><i class="ring"></i>Чистка чучела медведя</h3>
-        <div class="ex-media">
-          <figure class="frame"><img src="assets/photos/bear-uniform.webp" alt="Чистка чучела медведя экстрактором в частном доме" width="1086" height="1448" loading="lazy" decoding="async"></figure>
-        </div>
-      </article>
-    </div>
-
-    <article class="ex ex-conv">
-      <div class="ex-side">
-        <h3 class="ex-cap rv"><i class="ring"></i>Чистка внутрипольных конвекторов</h3>
-        <figure class="frame"><img src="assets/photos/plate-95.webp" alt="Чистка внутрипольного конвектора со снятой решёткой" width="768" height="576" loading="lazy" decoding="async"></figure>
-      </div>
-      <figure class="frame wide"><video class="loop" muted playsinline loop preload="none" data-poster="assets/video/convector.webp" data-src="assets/video/convector.mp4" width="960" height="720" aria-label="Чистка внутрипольного конвектора со снятой решёткой"></video></figure>
-      <figure class="frame low"><img src="assets/photos/card-56.webp" alt="Чистка внутрипольного конвектора со снятой решёткой" width="576" height="768" loading="lazy" decoding="async"></figure>
-      <figure class="frame"><img src="assets/photos/card-85.webp" alt="Чистка внутрипольного конвектора со снятой решёткой" width="576" height="768" loading="lazy" decoding="async"></figure>
-    </article>
-
-    <div class="ex-row r3">
-      <article class="ex ex-pav">
-        <h3 class="ex-cap rv"><i class="ring"></i>Мойка стеклянного павильона</h3>
-        <div class="ex-media">
-          <figure class="frame"><video class="loop" muted playsinline loop preload="none" data-poster="assets/video/pavilion.webp" data-src="assets/video/pavilion.mp4" width="404" height="720" aria-label="Мойка стёкол уличного павильона"></video></figure>
-          <figure class="frame low"><img src="assets/photos/card-20.webp" alt="Мойка стёкол уличного павильона" width="478" height="850" loading="lazy" decoding="async"></figure>
-        </div>
-      </article>
-      <article class="ex ex-pouf">
-        <h3 class="ex-cap rv"><i class="ring"></i>Химчистка пуфа</h3>
-        <div class="ex-media">
-          <figure class="frame low"><video class="loop" muted playsinline loop preload="none" data-poster="assets/video/pouf.webp" data-src="assets/video/pouf.mp4" width="404" height="720" aria-label="Химчистка пуфа экстрактором"></video></figure>
-          <figure class="frame"><img src="assets/photos/plate-14.webp" alt="Химчистка пуфа экстрактором" width="478" height="850" loading="lazy" decoding="async"></figure>
-          <figure class="frame low"><img src="assets/photos/card-67.webp" alt="Химчистка пуфа экстрактором" width="478" height="850" loading="lazy" decoding="async"></figure>
-        </div>
-      </article>
-    </div>
-
-    <div class="works-cta rv">
-      <a class="btn btn-y" href="https://wa.me/77074922269?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BD%D0%B5%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F%20%D1%87%D0%B8%D1%81%D1%82%D0%BA%D0%B0.%20%D0%9C%D0%BE%D0%B3%D1%83%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D1%84%D0%BE%D1%82%D0%BE%20%D0%B8%20%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#ic-wa"/></svg>Обсудить задачу в WhatsApp</a>
+    <div class="wipes" id="wipes">
+      <figure class="wipe w1" data-wipe role="group" aria-label="Плита: до и после уборки">
+        <img src="assets/photos/stove-after.webp" alt="Плита после уборки" width="900" height="1260" fetchpriority="high" decoding="async">
+        <img class="wipe-a" src="assets/photos/stove-before.webp" alt="Плита до уборки" width="900" height="1260" fetchpriority="high" decoding="async">
+        <i class="wipe-bar" aria-hidden="true"></i>
+        <span class="wipe-t t-a" aria-hidden="true">До</span><span class="wipe-t t-b" aria-hidden="true">После</span>
+      </figure>
+      <figure class="wipe w2" data-wipe role="group" aria-label="Кухонная мойка: до и после уборки">
+        <img src="assets/photos/sink-after.webp" alt="Кухонная мойка после уборки" width="900" height="1260" decoding="async">
+        <img class="wipe-a" src="assets/photos/sink-before.webp" alt="Кухонная мойка до уборки" width="900" height="1260" decoding="async">
+        <i class="wipe-bar" aria-hidden="true"></i>
+        <span class="wipe-t t-a" aria-hidden="true">До</span><span class="wipe-t t-b" aria-hidden="true">После</span>
+      </figure>
+      <button class="sc-btn wipes-ctl" id="scPlay" type="button" aria-label="Остановить анимацию" aria-pressed="false" hidden><svg class="i-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></button>
     </div>
   </div>
 </section>
 
-<!-- 3. Полоса акции -->
+<!-- 2. Полоса акции -->
 <section class="promo" id="skidka">
   <i class="promo-rings" aria-hidden="true"></i>
   <div class="wrap promo-in">
@@ -387,14 +125,13 @@
   </div>
 </section>
 
-<!-- 4. Уборка -->
+<!-- 3. Уборка -->
 <section class="svc svc-a" id="uborka">
   <div class="wrap">
     <header class="head head-price">
       <div>
         <p class="kicker rv">Уборка</p>
         <h2 class="rv">Уборка домов, квартир и коммерческих помещений</h2>
-        <p class="lead rv">Работают бригады обученных клинеров с профессиональным оборудованием и моющими средствами.</p>
       </div>
       <p class="price rv"><small>от</small> 15&nbsp;000&nbsp;₸</p>
     </header>
@@ -448,6 +185,39 @@
   </div>
 </section>
 
+<!-- 4. До и после -->
+<section class="ba" id="do-i-posle">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker rv">До и после</p>
+      <h2 class="rv">Квартира до и после уборки</h2>
+    </header>
+    <div class="pairs">
+      <article class="pair rv">
+        <div class="pair-pics">
+          <figure class="pp"><img src="assets/photos/hall-before.webp" alt="Прихожая до уборки" width="720" height="960" loading="lazy" decoding="async"><figcaption class="c-a">До</figcaption></figure>
+          <figure class="pp"><img src="assets/photos/hall-after.webp" alt="Прихожая после уборки" width="720" height="960" loading="lazy" decoding="async"><figcaption class="c-b">После</figcaption></figure>
+        </div>
+        <h3>Прихожая</h3>
+      </article>
+      <article class="pair rv">
+        <div class="pair-pics">
+          <figure class="pp"><img src="assets/photos/kitchen-before.webp" alt="Кухня до уборки" width="720" height="960" loading="lazy" decoding="async"><figcaption class="c-a">До</figcaption></figure>
+          <figure class="pp"><img src="assets/photos/kitchen-after.webp" alt="Кухня после уборки" width="720" height="960" loading="lazy" decoding="async"><figcaption class="c-b">После</figcaption></figure>
+        </div>
+        <h3>Кухня</h3>
+      </article>
+      <article class="pair rv">
+        <div class="pair-pics">
+          <figure class="pp"><img src="assets/photos/room-before.webp" alt="Комната до уборки" width="720" height="960" loading="lazy" decoding="async"><figcaption class="c-a">До</figcaption></figure>
+          <figure class="pp"><img src="assets/photos/room-after.webp" alt="Комната после уборки" width="720" height="960" loading="lazy" decoding="async"><figcaption class="c-b">После</figcaption></figure>
+        </div>
+        <h3>Комната</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- 5. Химчистка -->
 <section class="svc svc-b" id="himchistka">
   <div class="wrap">
@@ -455,21 +225,15 @@
       <div>
         <p class="kicker rv">Химчистка</p>
         <h2 class="rv">Химчистка мебели, матрасов и ковролина с выездом</h2>
-        <p class="lead rv">Чистим на месте, у клиента. Стоимость зависит от предмета и степени загрязнения - менеджер назовёт её по фото.</p>
+        <p class="lead rv">Чистим на месте, у клиента. Стоимость назовём по фото.</p>
       </div>
       <p class="price rv"><small>от</small> 10&nbsp;000&nbsp;₸</p>
     </header>
     <div class="rows">
-      <article class="row rv" id="himchistka-mebeli">
-        <div class="frame ill">
-          <svg viewBox="0 0 320 200" aria-hidden="true">
-            <rect width="320" height="200" fill="#16307A"/><rect y="160" width="320" height="40" fill="#0F2156"/>
-            <rect x="52" y="60" width="140" height="74" rx="18" fill="#FFC81E"/><rect x="62" y="110" width="120" height="34" rx="10" fill="#FFD95A"/>
-            <rect x="38" y="92" width="30" height="64" rx="13" fill="#E0AC00"/><rect x="176" y="92" width="30" height="64" rx="13" fill="#E0AC00"/>
-            <rect x="56" y="156" width="10" height="10" fill="#0C1A3A"/><rect x="178" y="156" width="10" height="10" fill="#0C1A3A"/>
-            <rect x="226" y="118" width="64" height="38" rx="10" fill="#C27C42"/><rect x="226" y="118" width="64" height="14" rx="7" fill="#DB9A60"/>
-            <rect x="232" y="156" width="8" height="8" fill="#0C1A3A"/><rect x="276" y="156" width="8" height="8" fill="#0C1A3A"/>
-          </svg>
+      <article class="row row-photo rv" id="himchistka-mebeli">
+        <div class="row-media">
+          <figure class="frame"><video class="loop" muted playsinline loop preload="none" data-poster="assets/video/pouf.webp" data-src="assets/video/pouf.mp4" width="404" height="720" aria-label="Химчистка пуфа экстрактором"></video></figure>
+          <figure class="frame"><img src="assets/photos/plate-14.webp" alt="Химчистка пуфа экстрактором" width="478" height="850" loading="lazy" decoding="async"></figure>
         </div>
         <h3>Химчистка мягкой мебели, диванов, кресел, пуфиков</h3>
         <a class="lnk" href="https://wa.me/77074922269?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%3A%20%D0%A5%D0%B8%D0%BC%D1%87%D0%B8%D1%81%D1%82%D0%BA%D0%B0%20%D0%BC%D1%8F%D0%B3%D0%BA%D0%BE%D0%B9%20%D0%BC%D0%B5%D0%B1%D0%B5%D0%BB%D0%B8%2C%20%D0%B4%D0%B8%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%2C%20%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BB%2C%20%D0%BF%D1%83%D1%84%D0%B8%D0%BA%D0%BE%D0%B2.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C." target="_blank" rel="noopener">Узнать цену<svg width="20" height="20" aria-hidden="true"><use href="#ic-arr"/></svg></a>
@@ -509,31 +273,46 @@
   </div>
 </section>
 
-<!-- 6. До и после -->
-<section class="ba" id="do-i-posle">
+<!-- 6. Сложные работы -->
+<section class="works" id="slozhnye-raboty">
+  <svg class="hoseline" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" d="M60 0C60 90 14 110 14 200s92 110 92 200-92 110-92 200 92 110 92 200-46 110-46 200" />
+  </svg>
   <div class="wrap">
     <header class="head">
-      <p class="kicker rv">До и после</p>
-      <h2 class="rv">Квартира до и после уборки</h2>
+      <p class="kicker rv">Сложные работы</p>
+      <h2 class="rv">Нестандартные предметы и поверхности</h2>
     </header>
-    <div class="ba-grid">
-      <div class="ba-group ba-before">
-        <p class="ba-tag"><i class="ring ring-g"></i>До уборки</p>
-        <div class="ba-pics">
-          <figure class="shotf rv"><img src="assets/photos/trust-24.webp" alt="Квартира до уборки" width="478" height="850" loading="lazy" decoding="async"></figure>
-          <figure class="shotf rv"><img src="assets/photos/trust-25.webp" alt="Квартира до уборки" width="478" height="850" loading="lazy" decoding="async"></figure>
-        </div>
+
+    <article class="ex ex-conv">
+      <div class="ex-side">
+        <h3 class="ex-cap rv"><i class="ring"></i>Чистка внутрипольных конвекторов</h3>
+        <figure class="frame"><img src="assets/photos/plate-95.webp" alt="Чистка внутрипольного конвектора со снятой решёткой" width="768" height="576" loading="lazy" decoding="async"></figure>
       </div>
-      <i class="ba-noz" aria-hidden="true"></i>
-      <div class="ba-group ba-after">
-        <p class="ba-tag"><i class="ring"></i>После уборки</p>
-        <div class="ba-pics">
-          <figure class="frame"><img src="assets/photos/trust-33.webp" alt="Квартира после уборки: спальня" width="478" height="850" loading="lazy" decoding="async"><figcaption>Спальня</figcaption></figure>
-          <figure class="frame"><img src="assets/photos/trust-51.webp" alt="Квартира после уборки: кухня" width="478" height="850" loading="lazy" decoding="async"><figcaption>Кухня</figcaption></figure>
-          <figure class="frame"><img src="assets/photos/card-38.webp" alt="Квартира после уборки: прихожая" width="478" height="850" loading="lazy" decoding="async"><figcaption>Прихожая</figcaption></figure>
-          <figure class="frame"><img src="assets/photos/card-43.webp" alt="Квартира после уборки: ванная" width="478" height="850" loading="lazy" decoding="async"><figcaption>Ванная</figcaption></figure>
+      <figure class="frame wide"><video class="loop" muted playsinline loop preload="none" data-poster="assets/video/convector.webp" data-src="assets/video/convector.mp4" width="960" height="720" aria-label="Чистка внутрипольного конвектора со снятой решёткой"></video></figure>
+      <figure class="frame low"><img src="assets/photos/card-56.webp" alt="Чистка внутрипольного конвектора со снятой решёткой" width="576" height="768" loading="lazy" decoding="async"></figure>
+      <figure class="frame"><img src="assets/photos/card-85.webp" alt="Чистка внутрипольного конвектора со снятой решёткой" width="576" height="768" loading="lazy" decoding="async"></figure>
+    </article>
+
+    <div class="ex-row r3">
+      <article class="ex ex-pav">
+        <h3 class="ex-cap rv"><i class="ring"></i>Мойка стеклянного павильона</h3>
+        <div class="ex-media">
+          <figure class="frame"><video class="loop" muted playsinline loop preload="none" data-poster="assets/video/pavilion.webp" data-src="assets/video/pavilion.mp4" width="404" height="720" aria-label="Мойка стёкол уличного павильона"></video></figure>
+          <figure class="frame low"><img src="assets/photos/card-20.webp" alt="Мойка стёкол уличного павильона" width="478" height="850" loading="lazy" decoding="async"></figure>
         </div>
-      </div>
+      </article>
+      <article class="ex ex-stuffed">
+        <h3 class="ex-cap rv"><i class="ring"></i>Чистка чучел экстрактором</h3>
+        <div class="ex-media">
+          <figure class="frame"><img src="assets/photos/goat-uniform.webp" alt="Сотрудница Fresh Solution чистит экстрактором чучело горного козла" width="1086" height="1448" loading="lazy" decoding="async"></figure>
+          <figure class="frame low"><img src="assets/photos/bear-uniform.webp" alt="Чистка чучела медведя экстрактором в частном доме" width="1086" height="1448" loading="lazy" decoding="async"></figure>
+        </div>
+      </article>
+    </div>
+
+    <div class="works-cta rv">
+      <a class="btn btn-y" href="https://wa.me/77074922269?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BD%D0%B5%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F%20%D1%87%D0%B8%D1%81%D1%82%D0%BA%D0%B0.%20%D0%9C%D0%BE%D0%B3%D1%83%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D1%84%D0%BE%D1%82%D0%BE%20%D0%B8%20%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#ic-wa"/></svg>Обсудить задачу в WhatsApp</a>
     </div>
   </div>
 </section>
@@ -627,7 +406,6 @@
     <header class="head">
       <p class="kicker rv">Контакты</p>
       <h2 class="rv">Оставьте заявку на уборку или химчистку</h2>
-      <p class="lead rv">Менеджер ответит в течение 15&nbsp;минут в рабочее время и рассчитает стоимость.</p>
     </header>
     <div class="contact-grid">
       <form class="form rv" id="lead" action="https://wa.me/77074922269" method="get" novalidate>
@@ -694,6 +472,6 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="script.js?v=20261217-2" defer></script>
+<script src="script.js?v=20261218-1" defer></script>
 </body>
 </html>
